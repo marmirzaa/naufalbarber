@@ -1,20 +1,22 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Naufal Homebarber - Tempah gunting rambut di Cheras</title>
-<meta name="description" content="Tempah slot gunting rambut dengan Naufal Homebarber, Batu 9 Cheras. Normal RM20, kids RM15, long trim +RM5.">
+<title>Naufal Barber - Tempah gunting rambut di Cheras</title>
+<meta name="description" content="Tempah slot gunting rambut dengan Naufal Barber, Batu 9 Cheras. Normal RM20, kids RM15, long trim +RM5.">
+<link rel="icon" type="image/png" href="/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#12203a;--red:#d4283a;--blue:#2b5fb4;--bg:#eef1f4;--line:#c9d1db;--mut:#5b6678}
+:root{--ink:#0f1f4a;--red:#cf253a;--blue:#1e428b;--bg:#f1f4fa;--line:#cdd5e4;--mut:#55607a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif}
 h1,h2,h3,.d{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-.hero{background:var(--ink);color:#fff;padding:56px 0 64px;position:relative}
+.hero{background:#fff;color:var(--ink);padding:64px 0 64px;position:relative}
 .hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px}
-h1{font-size:clamp(40px,9vw,88px);line-height:.98;font-weight:800;margin:0 0 18px}
-.hero p{max-width:32ch;color:#c5d0e3;margin:0 0 26px;font-size:18px}
-.pole{--u:1;flex:none;display:flex;flex-direction:column;align-items:center;width:calc(76px*var(--u));filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+h1{font-size:clamp(40px,9vw,88px);line-height:.98;font-weight:800;margin:0 0 18px;color:var(--blue)}
+.hero p{max-width:32ch;color:var(--mut);margin:0 0 26px;font-size:18px}
+.logo{display:block;height:84px;width:auto;margin:0 0 24px}
+.pole{--u:1;flex:none;display:flex;flex-direction:column;align-items:center;width:calc(76px*var(--u));filter:drop-shadow(0 10px 14px rgba(15,31,74,.28))}
 .cap{width:100%;height:calc(34px*var(--u));position:relative;border-radius:50% 50% 8% 8%/90% 90% 8% 8%;background:linear-gradient(90deg,#59616d,#d9dee5 22%,#fff 38%,#a4acb7 62%,#4a515c)}
 .cap::after{content:"";position:absolute;left:-4%;right:-4%;bottom:0;height:36%;border-radius:999px;background:linear-gradient(90deg,#3f4651,#c9cfd7 30%,#f4f6f8 45%,#8b939e 70%,#363c46)}
 .cap.bot{transform:scaleY(-1)}
@@ -36,7 +38,7 @@ h3{font-size:18px;margin:22px 0 10px}
 .panel{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;text-align:center;line-height:1.25}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .chip small{display:block;font-weight:400;font-size:12px}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
@@ -47,15 +49,16 @@ input{width:100%;max-width:360px;padding:12px;border:2px solid var(--line);borde
 .ok{background:#e6f4ea;border-radius:10px;padding:18px}
 .bk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .bk button{background:none;border:2px solid var(--red);color:var(--red);border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer}
-footer{background:var(--ink);color:#c5d0e3;padding:40px 0}
+footer{background:var(--blue);color:#dbe4fb;padding:40px 0}
 footer a{color:#fff}footer .lnk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 .stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
 @media(max-width:560px){.pole{--u:.72}.gal{grid-template-columns:repeat(2,1fr)}}
-.lang{position:absolute;top:16px;right:20px;background:none;border:2px solid #fff;color:#fff;border-radius:8px;padding:6px 14px;font:600 14px 'Hanken Grotesk',sans-serif;cursor:pointer;z-index:2}
-.lang:hover{background:#fff;color:var(--ink)}
+.lang{position:absolute;top:16px;right:20px;background:none;border:2px solid var(--blue);color:var(--blue);border-radius:8px;padding:6px 14px;font:600 14px 'Hanken Grotesk',sans-serif;cursor:pointer;z-index:2}
+.lang:hover{background:var(--blue);color:#fff}
 </style></head><body>
 <header class="hero"><button class="lang" id="lang" type="button" aria-label="Change language / Tukar bahasa">EN</button><div class="wrap"><div>
-<h1>Naufal<br>Homebarber</h1>
+<img class="logo" src="/logo.png" alt="Naufal Barber logo" width="107" height="84">
+<h1>Naufal<br>Barber</h1>
 <p data-t="hp"></p>
 <a class="btn" href="#tempah" data-t="hb"></a></div><div class="pole" aria-hidden="true"><i class="cap"></i><div class="tube"></div><i class="cap bot"></i></div></div></header>
 <div class="stripe"></div>
@@ -93,7 +96,7 @@ footer a{color:#fff}footer .lnk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-
 <a href="https://wa.me/60139806181">WhatsApp +60 13-980 6181</a>
 <a href="https://www.threads.com/@naufal_homebarber?igshid=NTc4MTIwNjQ2YQ==">Threads</a>
 <a href="https://share.google/80PO294HqcEsadStE">Google</a></div>
-<p style="margin:0">Naufal Homebarber, Lot 336, Jalan Cecawi 1, Batu 9, 43200 Cheras, Selangor</p></div></footer>
+<p style="margin:0">Naufal Barber, Lot 336, Jalan Cecawi 1, Batu 9, 43200 Cheras, Selangor</p></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
@@ -101,7 +104,7 @@ const api=(p,o)=>fetch('/api/'+p,o).then(r=>r.json().then(j=>({ok:r.ok,status:r.
 const SV={kids:['Kids',15],normal:['Normal',20],longtrim:['Long trim',25]};
 const T={
 ms:{HR:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],MN:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],
-title:'Naufal Homebarber - Tempah gunting rambut di Cheras',
+title:'Naufal Barber - Tempah gunting rambut di Cheras',
 hp:'Gunting rambut di Batu 9, Cheras. Pilih servis, pilih masa, siap.',hb:'Tempah slot',price:'Harga',kids:'Bawah 12 tahun',lt:'Tambahan kepada harga haircut',
 book:'Tempah slot',s1:'Pilih servis',s2:'Pilih hari',s3:'Pilih masa',s4:'Nombor telefon',pickday:'Pilih hari dulu.',
 phph:'cth: 012-345 6789',nmph:'Nama (optional)',fpph:'Nombor telefon yang digunakan',
@@ -111,7 +114,7 @@ e400:'Maklumat tak lengkap. Semak nombor telefon.',e409:'Slot ni dah tak availab
 okh:'Booking berjaya',cancelhint:'Nak batal? Guna "Semak atau batal booking" kat bawah.',wa:'Bagitahu Naufal di WhatsApp',
 wamsg:(s,d,t)=>`Hi Naufal, saya dah book ${s} pada ${d} jam ${t}`,nobk:'Tiada booking akan datang untuk nombor ni.',cancel:'Batal',conf:'Batalkan booking ni?',photo:'Gambar',alt:'Contoh gunting rambut'},
 en:{HR:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-title:'Naufal Homebarber - Book a haircut in Cheras',
+title:'Naufal Barber - Book a haircut in Cheras',
 hp:'Haircuts at Batu 9, Cheras. Pick a service, pick a time, done.',hb:'Book a slot',price:'Prices',kids:'Under 12 years old',lt:'Added on top of the haircut price',
 book:'Book a slot',s1:'Choose a service',s2:'Choose a day',s3:'Choose a time',s4:'Phone number',pickday:'Choose a day first.',
 phph:'e.g. 012-345 6789',nmph:'Name (optional)',fpph:'Phone number used for booking',
