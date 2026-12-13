@@ -35,6 +35,22 @@ export async function onRequest({ request, env }) {
         if (!d.meta.changes) await db.prepare('INSERT INTO blocked VALUES(?,?)').bind(b.date, b.time).run();
         return J({ ok: 1 });
       }
+      if (p === 'admin/video' && m === 'PUT') {
+        if (!env.VIDEOS) return J({ error: 'R2 belum disambung (binding VIDEOS)' }, 500);
+        const len = +request.headers.get('content-length') || 0;
+        if (!len || len > 90 * 1048576) return J({ error: 'Video kosong atau lebih 90 MB' }, 413);
+        if (!(request.headers.get('content-type') || '').startsWith('video/mp4')) return J({ error: 'MP4 sahaja' }, 415);
+        const key = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.mp4';
+        await env.VIDEOS.put(key, request.body, { httpMetadata: { contentType: 'video/mp4' } });
+        try { await db.prepare('INSERT INTO videos(key,title) VALUES(?,?)').bind(key, String(q.get('title') || '').slice(0, 60)).run(); }
+        catch (e) { await env.VIDEOS.delete(key); throw e; }
+        return J({ ok: 1 });
+      }
+      if (p === 'admin/video-delete') {
+        const v = await db.prepare('SELECT key FROM videos WHERE id=?').bind(b.id).first();
+        if (v) { if (env.VIDEOS) await env.VIDEOS.delete(v.key); await db.prepare('DELETE FROM videos WHERE id=?').bind(b.id).run(); }
+        return J({ ok: 1 });
+      }
       if (p === 'admin/cancel') { await db.prepare("UPDATE bookings SET status='cancelled' WHERE id=?").bind(b.id).run(); return J({ ok: 1 }); }
       if (p === 'admin/gallery') {
         if (!(b.slot >= 1 && b.slot <= 6) || !String(b.img).startsWith('data:image/') || b.img.length > 600000) return J({ error: 'Gambar tak sah atau terlalu besar' }, 400);
@@ -46,6 +62,22 @@ export async function onRequest({ request, env }) {
       if (!dOk(q.get('date'))) return J({ error: 'bad date' }, 400);
       const d = await day(db, q.get('date'));
       return J({ closed: d.closed, slots: d.slots.map(({ t, s }) => ({ t, s })) });
+    }
+    if (p === 'videos') { const r = await db.prepare('SELECT id,key,title FROM videos ORDER BY id').all(); return J({ videos: r.results }); }
+    if (p.startsWith('video/')) {
+      const k = p.slice(6);
+      if (!env.VIDEOS || !/^[\w-]+\.mp4$/.test(k)) return J({ error: 'Not found' }, 404);
+      const rg = request.headers.get('range');
+      const o = await env.VIDEOS.get(k, rg ? { range: request.headers } : undefined);
+      if (!o) return J({ error: 'Not found' }, 404);
+      const h = new Headers({ 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'public, max-age=86400' });
+      if (rg && o.range) {
+        const st = o.range.offset ?? 0, n = o.range.length ?? (o.size - st);
+        h.set('content-range', `bytes ${st}-${st + n - 1}/${o.size}`); h.set('content-length', n);
+        return new Response(o.body, { status: 206, headers: h });
+      }
+      h.set('content-length', o.size);
+      return new Response(o.body, { headers: h });
     }
     if (p === 'gallery') { const r = await db.prepare('SELECT slot,img FROM gallery').all(); return J({ images: r.results }); }
     if (p === 'book' && m === 'POST') {
