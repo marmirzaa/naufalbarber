@@ -27,6 +27,9 @@ input,button{font:inherit}input{padding:10px;border:2px solid var(--line);border
 <p style="margin:8px 0 0;font-size:14px">Tekan slot untuk on atau off. Slot merah ada booking.</p><div class="g" id="grid"></div></div>
 <h2>Booking akan datang</h2><div class="p" id="up"></div>
 <h2>Gambar gallery</h2><div class="p"><div class="gl" id="gl"></div><p class="e" id="ge"></p></div>
+<h2>Video</h2><div class="p">
+<input type="file" id="vf" accept="video/mp4"> <input id="vt" placeholder="Tajuk (optional)" maxlength="60"> <button class="b" id="vu">Upload</button>
+<p style="margin:8px 0;font-size:14px">MP4 sahaja (H.264). Maksimum 90 MB. <b id="vp"></b></p><p class="e" id="ve"></p><div id="vl"></div></div>
 </div></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -46,8 +49,21 @@ $('#gl').onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=await
 $('#grid').onclick=async e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;await call('toggle',{date:$('#d').value,time:c.dataset.t});day()};
 $('#close').onclick=async()=>{await call('toggle',{date:$('#d').value,time:'*'});day()};
 $('#up').onclick=async e=>{if(e.target.dataset.c&&confirm('Batalkan booking ni?')){await call('cancel',{id:+e.target.dataset.c});up();day()}};
+async function vids(){const r=await (await fetch('/api/videos')).json();
+  $('#vl').innerHTML=r.videos.length?r.videos.map(v=>`<div class="bk"><span><a href="/api/video/${esc(v.key)}" target="_blank">${esc(v.title||v.key)}</a></span><button data-v="${v.id}">Padam</button></div>`).join(''):'Tiada video tambahan lagi.'}
+$('#vu').onclick=()=>{const f=$('#vf').files[0],e=$('#ve');e.textContent='';
+  if(!f){e.textContent='Pilih video dulu.';return}
+  if(f.type!=='video/mp4'){e.textContent='MP4 sahaja. Video iPhone (.mov) kena tukar ke MP4 dulu.';return}
+  if(f.size>90*1048576){e.textContent='Video lebih 90 MB. Kecilkan dulu.';return}
+  const x=new XMLHttpRequest();x.open('PUT','/api/admin/video?title='+encodeURIComponent($('#vt').value));
+  x.setRequestHeader('x-admin',sessionStorage.pw||'');x.setRequestHeader('content-type','video/mp4');
+  x.upload.onprogress=ev=>{$('#vp').textContent=Math.round(ev.loaded/ev.total*100)+'%'};
+  x.onload=()=>{$('#vp').textContent='';let j={};try{j=JSON.parse(x.responseText)}catch{}
+    if(x.status===200){$('#vf').value='';$('#vt').value='';vids()}else e.textContent=j.error||('Gagal upload ('+x.status+')')};
+  x.onerror=()=>{$('#vp').textContent='';e.textContent='Gagal upload. Cuba lagi.'};x.send(f)};
+$('#vl').onclick=async e=>{const id=e.target.dataset.v;if(id&&confirm('Padam video ni?')){await call('video-delete',{id:+id});vids()}};
 $('#d').onchange=day;
-async function start(){await up();$('#login').hidden=true;$('#app').hidden=false;day();gal()}
+async function start(){await up();$('#login').hidden=true;$('#app').hidden=false;day();gal();vids()}
 $('#in').onclick=()=>{sessionStorage.pw=$('#pw').value;start().catch(()=>{})};
 if(sessionStorage.pw)start().catch(()=>{});
 </script></body></html>

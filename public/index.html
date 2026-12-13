@@ -35,7 +35,10 @@ h3{font-size:18px;margin:22px 0 10px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .gal div{aspect-ratio:1;background:#dde3ea;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--mut);font-size:14px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.vid{display:block;width:100%;max-width:340px;aspect-ratio:9/16;background:#000;border-radius:14px;box-shadow:0 8px 24px rgba(15,31,74,.18)}
+.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.vids figure{margin:0;flex:none;width:min(260px,72vw);scroll-snap-align:start}
+.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:14px;box-shadow:0 8px 24px rgba(15,31,74,.18)}
+.vids figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:12px 22px}
 .btn.ghost:hover{background:var(--blue);color:#fff;filter:none}
@@ -82,7 +85,7 @@ footer a{color:#fff}footer .lnk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-
 <section id="gallery" style="padding-top:0"><div class="wrap"><h2>Gallery</h2><div class="gal" id="gal"></div></div></section>
 
 <section id="video" style="padding-top:0"><div class="wrap"><h2>Video</h2>
-<video class="vid" controls playsinline preload="metadata" poster="/cut-poster.jpg"><source src="/cut.mp4" type="video/mp4"></video>
+<div class="vids" id="vids"><figure><video controls playsinline preload="metadata" poster="/cut-poster.jpg"><source src="/cut.mp4" type="video/mp4"></video></figure></div>
 </div></section>
 
 <section id="tempah" style="padding-top:0"><div class="wrap"><h2 data-t="book"></h2>
@@ -202,4 +205,7 @@ $('#mine').onclick=async e=>{const id=e.target.dataset.c;if(!id||!confirm(t('con
 $('#ph').value=$('#fp').value=localStorage.ph||'';
 applyLang();
 api('gallery').then(r=>{(r.images||[]).forEach(i=>im[i.slot]=i.img);renderGal()});
+api('videos').then(r=>(r.videos||[]).forEach(v=>{const f=document.createElement('figure'),m=document.createElement('video');
+  m.controls=true;m.playsInline=true;m.preload='metadata';m.src='/api/video/'+v.key+'#t=0.1';f.append(m);
+  if(v.title){const c=document.createElement('figcaption');c.textContent=v.title;f.append(c)}$('#vids').append(f)}));
 </script></body></html>
