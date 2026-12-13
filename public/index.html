@@ -36,6 +36,15 @@ h3{font-size:18px;margin:22px 0 10px}
 .gal div{aspect-ratio:1;background:#dde3ea;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--mut);font-size:14px}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .vid{display:block;width:100%;max-width:340px;aspect-ratio:9/16;background:#000;border-radius:14px;box-shadow:0 8px 24px rgba(15,31,74,.18)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:12px 22px}
+.btn.ghost:hover{background:var(--blue);color:#fff;filter:none}
+dialog{border:0;border-radius:16px;padding:0;width:calc(100% - 32px);max-width:420px;max-height:90vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(15,31,74,.65)}
+.db{padding:18px}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dh h3{margin:0;font-size:20px}.dh button{border:0;background:var(--bg);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.dvid{display:block;width:100%;max-height:52vh;background:#000;border-radius:12px}
+.dmap{width:100%;height:200px;border:0;border-radius:12px;margin:14px 0 8px;background:#dde3ea}
 .panel{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;text-align:center;line-height:1.25}
@@ -61,7 +70,7 @@ footer a{color:#fff}footer .lnk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-
 <img class="logo" src="/logo.png" alt="Naufal Barber logo" width="107" height="84">
 <h1>Naufal<br>Barber</h1>
 <p data-t="hp"></p>
-<a class="btn" href="#tempah" data-t="hb"></a></div><div class="pole" aria-hidden="true"><i class="cap"></i><div class="tube"></div><i class="cap bot"></i></div></div></header>
+<div class="cta"><a class="btn" href="#tempah" data-t="hb"></a><button class="btn ghost" id="how" type="button" data-t="how"></button></div></div><div class="pole" aria-hidden="true"><i class="cap"></i><div class="tube"></div><i class="cap bot"></i></div></div></header>
 <div class="stripe"></div>
 
 <section id="harga"><div class="wrap"><h2 data-t="price"></h2>
@@ -103,6 +112,14 @@ footer a{color:#fff}footer .lnk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-
 <a href="https://share.google/80PO294HqcEsadStE">Google</a></div>
 <p style="margin:0">Naufal Barber, Lot 336, Jalan Cecawi 1, Batu 9, 43200 Cheras, Selangor</p></div></footer>
 
+<dialog id="dlg" aria-labelledby="dt"><div class="db">
+<div class="dh"><h3 id="dt" data-t="how"></h3><button id="dx" type="button" aria-label="Close">&times;</button></div>
+<video class="dvid" controls playsinline preload="none" poster="/how-to-get-poster.jpg"><source src="/how-to-get.mp4" type="video/mp4"></video>
+<iframe class="dmap" id="map" title="Map" loading="lazy" data-src="https://maps.google.com/maps?q=Lot+336,+Jalan+Cecawi+1,+Batu+9,+43200+Cheras,+Selangor&amp;output=embed"></iframe>
+<p style="margin:0 0 12px">Lot 336, Jalan Cecawi 1, Batu 9, 43200 Cheras, Selangor</p>
+<a class="btn" href="https://share.google/80PO294HqcEsadStE" target="_blank" rel="noopener" data-t="dmaps"></a>
+</div></dialog>
+
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
 const api=(p,o)=>fetch('/api/'+p,o).then(r=>r.json().then(j=>({ok:r.ok,status:r.status,...j})));
@@ -110,7 +127,7 @@ const SV={kids:['Kids',15],normal:['Normal',20],longtrim:['Long trim',25]};
 const T={
 ms:{HR:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],MN:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],
 title:'Naufal Barber - Tempah gunting rambut di Cheras',
-hp:'Gunting rambut di Batu 9, Cheras. Pilih servis, pilih masa, siap.',hb:'Tempah slot',price:'Harga',kids:'Bawah 12 tahun',lt:'Tambahan kepada harga haircut',
+hp:'Gunting rambut di Batu 9, Cheras. Pilih servis, pilih masa, siap.',hb:'Tempah slot',how:'Cara ke Naufal Barber',dmaps:'Buka di Google Maps',price:'Harga',kids:'Bawah 12 tahun',lt:'Tambahan kepada harga haircut',
 book:'Tempah slot',s1:'Pilih servis',s2:'Pilih hari',s3:'Pilih masa',s4:'Nombor telefon',pickday:'Pilih hari dulu.',
 phph:'cth: 012-345 6789',nmph:'Nama (optional)',fpph:'Nombor telefon yang digunakan',
 note:'Sila book awal sebelum slot supaya Naufal ada masa untuk bersiap.',go:'Tempah sekarang',chk:'Semak atau batal booking',find:'Semak booking',
@@ -120,7 +137,7 @@ okh:'Booking berjaya',cancelhint:'Nak batal? Guna "Semak atau batal booking" kat
 wamsg:(s,d,t)=>`Hi Naufal, saya dah book ${s} pada ${d} jam ${t}`,nobk:'Tiada booking akan datang untuk nombor ni.',cancel:'Batal',conf:'Batalkan booking ni?',photo:'Gambar',alt:'Contoh gunting rambut'},
 en:{HR:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 title:'Naufal Barber - Book a haircut in Cheras',
-hp:'Haircuts at Batu 9, Cheras. Pick a service, pick a time, done.',hb:'Book a slot',price:'Prices',kids:'Under 12 years old',lt:'Added on top of the haircut price',
+hp:'Haircuts at Batu 9, Cheras. Pick a service, pick a time, done.',hb:'Book a slot',how:'How to get to Naufal Barber',dmaps:'Open in Google Maps',price:'Prices',kids:'Under 12 years old',lt:'Added on top of the haircut price',
 book:'Book a slot',s1:'Choose a service',s2:'Choose a day',s3:'Choose a time',s4:'Phone number',pickday:'Choose a day first.',
 phph:'e.g. 012-345 6789',nmph:'Name (optional)',fpph:'Phone number used for booking',
 note:'Please book early, before the slot, so Naufal has time to get ready.',go:'Book now',chk:'Check or cancel a booking',find:'Check booking',
@@ -174,6 +191,11 @@ $('#go').onclick=async()=>{
 async function find(){
   const v=$('#fp').value,r=await api('mine?phone='+encodeURIComponent(v)),el=$('#mine');
   el.innerHTML=(r.bookings||[]).length?r.bookings.map(b=>`<div class="bk"><span>${SV[b.service][0]}, ${nice(b.date)}, ${b.time}</span><button data-c="${b.id}">${t('cancel')}</button></div>`).join(''):'<p class="muted">'+t('nobk')+'</p>'}
+const dlg=$('#dlg');
+$('#how').onclick=()=>{dlg.showModal();const m=$('#map');if(!m.getAttribute('src'))m.src=m.dataset.src};
+$('#dx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>dlg.querySelector('video').pause());
 $('#find').onclick=find;
 $('#mine').onclick=async e=>{const id=e.target.dataset.c;if(!id||!confirm(t('conf')))return;
   await api('cancel',{method:'POST',body:JSON.stringify({id:+id,phone:$('#fp').value})});find();if(st.date)slots()};
